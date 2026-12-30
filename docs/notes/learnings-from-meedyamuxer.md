@@ -21,6 +21,12 @@ From internal test builds; not tried on real players yet.
 - **Do not write a guide sentence nobody measured** (D-613, D-614).
 - **A repository that becomes public needs its protections checked:** private vulnerability reporting, secret scanning, push protection and branch rules may not switch themselves on.
 
+## File names and picture safety (30 December 2026)
+
+Newer than our latest internal build; not tried on real players.
+
+- **Sing-along files are saved as `<name>.<language>[.N].singalong.` then `ass`, `vtt`, `ttml` or `json`, with notes as `…singalong-notes.md`,** because Kodi and Infuse read a `.txt` as a subtitle (D-617).
+
 ## Ways of working that paid off
 - One file per decision, searched before asking the owner anything (D-215).
 - A strong model plans and reviews; a cheaper model builds.
