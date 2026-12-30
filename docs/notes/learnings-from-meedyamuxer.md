@@ -1,6 +1,6 @@
 # Learnings from MeedyaMuxer for MeedyaSubtitler
 
-Written 26 December 2026. MeedyaMuxer (our private proof-of-concept app) is where new MeedyaSuite ideas are tried first, and what it learns is passed on (its decision D-306). "D-" numbers below are MeedyaMuxer decision numbers.
+Written 26 December 2026, updated 30 December 2026. MeedyaMuxer (our proof-of-concept app, public since late December 2026) is where new MeedyaSuite ideas are tried first, and what it learns is passed on (its decision D-306). "D-" numbers below are MeedyaMuxer decision numbers. Full list: https://github.com/MeedyaSuite/MeedyaMuxer/blob/wip/docs/notes/learnings-for-the-meedyasuite.md
 
 **Not verified.** Everything below passes MeedyaMuxer's automated tests, mostly on made-up files. Nobody has yet tried the new screens by hand, HDR10+ or Dolby Vision on real films, the media-server apps (Plex, Jellyfin, Synology) with its output, or a real disc saved end to end. Treat it as a strong starting point, not proof.
 
@@ -11,6 +11,15 @@ Written 26 December 2026. MeedyaMuxer (our private proof-of-concept app) is wher
 
 ## Watch
 MeedyaMuxer no longer saves its reading drafts or review files (D-554). MeedyaSubtitler must open the original `.sup`, or `.idx` and `.sub`, files and read them itself. "Forced" and "SDH" are not in the file names, so ask the person or read the video.
+
+## New since 26 December 2026
+
+From internal test builds; not tried on real players yet.
+
+- **An index at the front of an MP4 is not enough.** Subtitles, captions and chapters stored in one block at the end make a player jump there for nearly every line. Store every track in playing order (on a simulated 100 Mbit/s link, a 100-second clip went from 168 requests and 5.5 s to 1 request and 1.7 s) (D-594, #747).
+- **Before removing a working folder from what a person gets, list everything in it.** We also lost the sing-along text files kept there (D-554; found by reading the code).
+- **Do not write a guide sentence nobody measured** (D-613, D-614).
+- **A repository that becomes public needs its protections checked:** private vulnerability reporting, secret scanning, push protection and branch rules may not switch themselves on.
 
 ## Ways of working that paid off
 - One file per decision, searched before asking the owner anything (D-215).
