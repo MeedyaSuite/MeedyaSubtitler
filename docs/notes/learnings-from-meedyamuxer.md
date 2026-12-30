@@ -16,7 +16,7 @@ MeedyaMuxer no longer saves its reading drafts or review files (D-554). MeedyaSu
 
 From internal test builds; not tried on real players yet.
 
-- **An index at the front of an MP4 is not enough.** Subtitles, captions and chapters stored in one block at the end make a player jump there for nearly every line. Store every track in playing order (on a simulated 100 Mbit/s link, a 100-second clip went from 168 requests and 5.5 s to 1 request and 1.7 s) (D-594, #747).
+- **An index at the front of an MP4 is not enough.** Subtitles, captions and chapters stored in one block at the end make a player jump there for nearly every line. Store every track in playing order (on a simulated 100 Mbit/s link, a 100-second clip went from 168 requests and 5.5 s to 1 request and 1.7 s) (D-594, MeedyaMuxer issue 747).
 - **Before removing a working folder from what a person gets, list everything in it.** We also lost the sing-along text files kept there (D-554; found by reading the code).
 - **Do not write a guide sentence nobody measured** (D-613, D-614).
 - **A repository that becomes public needs its protections checked:** private vulnerability reporting, secret scanning, push protection and branch rules may not switch themselves on.
